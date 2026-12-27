@@ -4,7 +4,7 @@
 
 **Windows x64 · 1.0**　[**查看下载发布页**](https://github.com/1902424694-boop/fearless-excel-assistant-release/releases)
 
-**发布状态 · 待正式发布。** 上线后，可在发布页下载 Windows ZIP（推荐）或体积较小的 7z 运行包。
+**下载正式版**　[Windows ZIP（推荐，70 MB）](https://github.com/1902424694-boop/fearless-excel-assistant-release/releases/download/v1.0/FEARLESS-Excel-Assistant-1.0-win-x64.zip) · [Windows 7z（47 MB）](https://github.com/1902424694-boop/fearless-excel-assistant-release/releases/download/v1.0/FEARLESS-Excel-Assistant-1.0-win-x64.7z)
 
 ![Windows 实机预览：填写前可以核对订单号、日期、金额、百分比及输出记录数](docs/assets/app-preview.png)
 
@@ -58,7 +58,7 @@
 
 ## 安装、格式与限制
 
-- **安装**。正式版运行包发布后，在 Windows x64 上下载并完整解压，双击 `FEARLESS Excel Assistant.exe`。运行包已带所需的 .NET 组件。程序目前未签名。
+- **安装**。在 Windows x64 上下载正式版运行包并完整解压，双击 `FEARLESS Excel Assistant.exe`。运行包已带所需的 .NET 组件。程序目前未签名。
 - **文件格式**。导入标准 `.xlsx` 和 `.csv`，模板使用 `.xlsx`，结果保存为新的 `.xlsx`。旧版 `.xls`、`.xlsm`、加密工作簿及 1904 日期系统暂不支持。
 - **模板范围**。支持在可见工作表的一个普通矩形区域填写。选区第一行是列名，下方须为空白。合并格、公式和超链接应留在填写区外。能计算公式的表格软件会在打开副本后重算依赖填充值的公式。
 - **处理失败**。如果部分文件导入失败，先查看清单，再重试、从任务移除，或确认仅处理成功的文件。

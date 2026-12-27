@@ -1,0 +1,91 @@
+<UserControl x:Class="Fearless.Desktop.QuickWorkspace"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:core="clr-namespace:Fearless.Core;assembly=Fearless.Core">
+    <Grid>
+        <ScrollViewer x:Name="Configuration" VerticalScrollBarVisibility="Auto">
+            <StackPanel MaxWidth="960" HorizontalAlignment="Stretch">
+                <UniformGrid x:Name="TaskCards" Columns="3" Margin="0,0,0,12" AutomationProperties.Name="五项整理任务">
+                    <RadioButton Style="{DynamicResource ChoiceCard}" GroupName="QuickTask" Tag="{x:Static core:QuickTask.Merge}"
+                                 AutomationProperties.Name="合并表格" Checked="TaskChanged" Margin="0,0,7,5">
+                        <StackPanel><TextBlock Text="合并表格" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="把几张表接成一张。" Style="{DynamicResource Subtle}"/></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{DynamicResource ChoiceCard}" GroupName="QuickTask" Tag="{x:Static core:QuickTask.Deduplicate}"
+                                 AutomationProperties.Name="删除重复内容" Checked="TaskChanged" Margin="0,0,7,5">
+                        <StackPanel><TextBlock Text="删除重复内容" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="相同的记录只保留第一条。" Style="{DynamicResource Subtle}"/></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{DynamicResource ChoiceCard}" GroupName="QuickTask" Tag="{x:Static core:QuickTask.Tidy}"
+                                 AutomationProperties.Name="整理数据" Checked="TaskChanged" Margin="0,0,7,5">
+                        <StackPanel><TextBlock Text="整理数据" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="挑出需要的行、处理空白或排序。" Style="{DynamicResource Subtle}"/></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{DynamicResource ChoiceCard}" GroupName="QuickTask" Tag="{x:Static core:QuickTask.Summary}"
+                                 AutomationProperties.Name="生成统计报表" Checked="TaskChanged" Margin="0,0,7,5">
+                        <StackPanel><TextBlock Text="生成统计报表" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="按类别数笔数或加总金额。" Style="{DynamicResource Subtle}"/></StackPanel>
+                    </RadioButton>
+                    <RadioButton Style="{DynamicResource ChoiceCard}" GroupName="QuickTask" Tag="{x:Static core:QuickTask.Template}"
+                                 AutomationProperties.Name="套用模板" Checked="TaskChanged" Margin="0,0,7,5">
+                        <StackPanel><TextBlock Text="套用模板" FontSize="15" FontWeight="SemiBold"/><TextBlock Text="把数据填进已有版式。" Style="{DynamicResource Subtle}"/></StackPanel>
+                    </RadioButton>
+                </UniformGrid>
+                <StackPanel HorizontalAlignment="Left" MinWidth="265" Margin="0,0,0,12">
+                    <TextBlock Text="示例和已保存的规则" Style="{DynamicResource Subtle}" Margin="0,0,0,4"/>
+                    <ComboBox x:Name="RuleChoice" DisplayMemberPath="Name" AutomationProperties.Name="示例和已保存的规则" SelectionChanged="RuleChanged"/>
+                </StackPanel>
+                <Expander Header="更多选项" Margin="0,0,0,12">
+                    <CheckBox x:Name="KeepColumns" Content="允许不同的列，缺少的位置留空" Margin="0,8,0,3"
+                              Checked="SettingChanged" Unchecked="SettingChanged"/>
+                </Expander>
+                <StackPanel x:Name="DuplicateOptions">
+                    <TextBlock Text="哪一列相同就算重复？" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="DuplicateChoice" AutomationProperties.Name="用来判断重复的列" SelectionChanged="SettingChanged"/>
+                    <TextBlock Text="找到重复时保留第一行，预览中可查看移除的行。" Style="{DynamicResource Subtle}" Margin="0,6,0,0"/>
+                </StackPanel>
+                <StackPanel x:Name="TidyOptions">
+                    <TextBlock Text="只保留包含指定文字的行（可跳过）" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,13">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <ComboBox x:Name="KeepTextColumn" AutomationProperties.Name="查找文字的列" SelectionChanged="SettingChanged" Margin="0,0,12,0"/>
+                        <TextBox x:Name="KeepTextValue" Grid.Column="1" AutomationProperties.Name="要保留的文字" TextChanged="SettingChanged"/>
+                    </Grid>
+                    <TextBlock Text="怎样处理空白？" Margin="0,0,0,5"/>
+                    <Grid Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <ComboBox x:Name="EmptyColumn" AutomationProperties.Name="需要检查空白的列" SelectionChanged="SettingChanged" Margin="0,0,12,0"/>
+                        <ComboBox x:Name="EmptyAction" Grid.Column="1" AutomationProperties.Name="怎样处理空白" SelectionChanged="SettingChanged">
+                            <ComboBoxItem Content="保留空白"/><ComboBoxItem Content="移除这一行"/><ComboBoxItem Content="填入指定文字"/>
+                        </ComboBox>
+                    </Grid>
+                    <TextBox x:Name="EmptyText" AutomationProperties.Name="填入空白的文字" TextChanged="SettingChanged" Margin="0,0,0,13"/>
+                    <TextBlock Text="按哪一列的文字顺序排列？（可跳过）" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="OrderChoice" AutomationProperties.Name="按哪一列排序" SelectionChanged="SettingChanged"/>
+                </StackPanel>
+                <StackPanel x:Name="SummaryOptions">
+                    <TextBlock Text="按哪一列分组？" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="CategoryChoice" AutomationProperties.Name="按哪一列汇总" SelectionChanged="SettingChanged" Margin="0,0,0,11"/>
+                    <TextBlock Text="哪一列需要加总？（可跳过）" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="AmountChoice" AutomationProperties.Name="需要加总的列" SelectionChanged="SettingChanged"/>
+                </StackPanel>
+                <StackPanel x:Name="TemplateOptions">
+                    <Button x:Name="ChooseTemplate" Content="选择用来填写的 Excel 模板" HorizontalAlignment="Left" Click="ChooseTemplate_Click"/>
+                    <TextBlock x:Name="TemplateCaption" Style="{DynamicResource Subtle}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+        <Grid x:Name="Preview" Visibility="Collapsed">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,12">
+                <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                    <Button x:Name="QuickCompare" Content="查看处理前" Click="Compare_Click" Margin="5,0,0,0"/>
+                    <Button x:Name="QuickChanges" Content="变更明细" Click="Changes_Click" Margin="5,0,0,0"/>
+                    <Button x:Name="SaveRule" Content="保存这套规则" Click="SaveRule_Click" Margin="5,0,0,0"/>
+                </WrapPanel>
+                <StackPanel>
+                    <TextBlock x:Name="QuickPreviewTitle" Style="{DynamicResource Section}"/>
+                    <TextBlock x:Name="QuickRecordCounts" Margin="0,4,8,0" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="QuickPreviewCaption" Style="{DynamicResource Subtle}" Margin="0,3,8,0"/>
+                </StackPanel>
+            </DockPanel>
+            <DataGrid x:Name="QuickGrid" Grid.Row="1" AutomationProperties.Name="快速处理预览" IsReadOnly="True"/>
+        </Grid>
+    </Grid>
+</UserControl>

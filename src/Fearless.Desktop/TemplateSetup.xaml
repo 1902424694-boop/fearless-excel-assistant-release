@@ -1,0 +1,81 @@
+<Window x:Class="Fearless.Desktop.TemplateSetup"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="确认模板填写位置" AutomationProperties.Name="确认模板填写位置" AutomationProperties.AutomationId="TemplateSetupDialog"
+        Width="900" Height="676" MinWidth="690" MinHeight="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" FontSize="14"
+        FontFamily="Microsoft YaHei UI, Segoe UI" Language="zh-CN" Background="White">
+    <Window.Resources><ResourceDictionary Source="Theme.xaml"/></Window.Resources>
+    <Grid x:Name="Editor" Margin="19">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,12">
+            <TextBlock x:Name="TemplateName" FontSize="20" FontWeight="Bold" TextWrapping="Wrap"/>
+            <TextBlock Text="在模板预览里拖选一块区域。第一行选列名，下面选要填写的空白格，再点“检查范围”。"
+                       Style="{StaticResource Subtle}" Margin="0,5,0,12"/>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel Margin="0,0,10,0">
+                    <TextBlock Text="工作表" Margin="0,0,0,5"/>
+                    <ComboBox x:Name="TemplateSheet" AutomationProperties.Name="模板工作表" SelectionChanged="SheetChanged"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="0,0,10,0">
+                    <TextBlock Text="选中的范围（也可输入）" Margin="0,0,0,5"/>
+                    <TextBox x:Name="TemplateRange" AutomationProperties.Name="模板填写范围" MaxLength="32" TextChanged="RegionInputChanged"/>
+                </StackPanel>
+                <Button x:Name="CheckRegion" Grid.Column="2" Content="检查范围" VerticalAlignment="Bottom" Click="Check_Click"/>
+            </Grid>
+        </StackPanel>
+        <Grid Grid.Row="1" Margin="0,0,0,9">
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+            <DockPanel Margin="0,0,0,6">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <TextBox x:Name="PreviewStart" Text="A1" Width="72" MaxLength="12" AutomationProperties.Name="预览起始单元格" Margin="0,0,6,0"/>
+                    <Button Content="跳到此处" Click="Jump_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="PreviewCaption" Style="{StaticResource Subtle}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+            </DockPanel>
+            <DataGrid x:Name="SheetPreview" Grid.Row="1" IsReadOnly="True" SelectionUnit="Cell" SelectionMode="Extended"
+                      CanUserReorderColumns="False" HeadersVisibility="All" RowHeaderWidth="47" RowHeight="28"
+                      AutomationProperties.Name="模板工作表预览" SelectedCellsChanged="PreviewSelectionChanged">
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow"><Setter Property="Header" Value="{Binding Line}"/></Style>
+                </DataGrid.RowStyle>
+            </DataGrid>
+        </Grid>
+        <DockPanel x:Name="MappingPanel" Grid.Row="2" Visibility="Collapsed" Margin="0,0,0,4">
+            <TextBlock DockPanel.Dock="Top" Text="确认每一列从哪里取数据" Style="{StaticResource Section}" Margin="0,0,0,5"/>
+            <DataGrid x:Name="ColumnMap" Height="149" RowHeight="37" AutomationProperties.Name="模板的列对应关系">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="模板里的列" Binding="{Binding Target}" Width="*" IsReadOnly="True"
+                                    ElementStyle="{StaticResource GridValue}"/>
+                <DataGridTemplateColumn Header="从哪一列拿数据" Width="1.2*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <ComboBox ItemsSource="{Binding Choices}" SelectedItem="{Binding Source, UpdateSourceTrigger=PropertyChanged}"
+                                      AutomationProperties.Name="{Binding Target, StringFormat='填写列 · {0}'}" Margin="4,3"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+                <DataGridTemplateColumn Header="可选设置" Width="130">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox Content="按数字填入" IsChecked="{Binding WriteNumber, UpdateSourceTrigger=PropertyChanged}"
+                                      AutomationProperties.Name="{Binding Target, StringFormat='按数字填入 · {0}'}"
+                                      VerticalAlignment="Center" Margin="8,0"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+        <DockPanel Grid.Row="3" Margin="0,8,0,0">
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                <Button x:Name="ConfirmTemplate" Content="确认填写规则" Style="{StaticResource Primary}" IsEnabled="False"
+                        Margin="0,0,8,0" Click="Confirm_Click"/>
+                <Button Content="返回" IsCancel="True"/>
+            </StackPanel>
+            <TextBlock x:Name="TemplateStatus" Style="{StaticResource Subtle}" VerticalAlignment="Center" Margin="0,0,10,0"
+                       MaxHeight="54" TextTrimming="CharacterEllipsis" AutomationProperties.LiveSetting="Polite"/>
+        </DockPanel>
+    </Grid>
+</Window>

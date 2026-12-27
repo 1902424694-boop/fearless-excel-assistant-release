@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fearless.Core/Fearless.Core.csproj" />
+    <Project Path="src/Fearless.Desktop/Fearless.Desktop.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fearless.Acceptance/Fearless.Acceptance.csproj" />
+    <Project Path="tests/Fearless.LayoutProbe/Fearless.LayoutProbe.csproj" />
+  </Folder>
+</Solution>

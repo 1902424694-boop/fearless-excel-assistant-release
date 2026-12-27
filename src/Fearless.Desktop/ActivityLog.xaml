@@ -1,0 +1,27 @@
+<Window x:Class="Fearless.Desktop.ActivityLog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="处理记录" AutomationProperties.AutomationId="ActivityLog" Width="830" Height="480" MinWidth="640" MinHeight="380"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="White" FontSize="14"
+        FontFamily="Microsoft YaHei UI, Segoe UI" Language="zh-CN">
+    <Window.Resources><ResourceDictionary Source="Theme.xaml"/></Window.Resources>
+    <Grid Margin="20">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <TextBlock Text="处理记录" FontSize="23" FontWeight="Bold" Margin="0,0,0,14"/>
+        <DataGrid x:Name="Entries" Grid.Row="1" IsReadOnly="True" RowHeight="NaN" AutomationProperties.Name="本次处理记录">
+            <DataGrid.Resources>
+                <Style x:Key="LogValue" TargetType="TextBlock">
+                    <Setter Property="TextWrapping" Value="Wrap"/><Setter Property="Padding" Value="6"/>
+                </Style>
+            </DataGrid.Resources>
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="时间" Binding="{Binding Time, StringFormat=HH:mm:ss}" Width="77" ElementStyle="{StaticResource LogValue}"/>
+                <DataGridTextColumn Header="文件" Binding="{Binding File}" Width="1.1*" ElementStyle="{StaticResource LogValue}"/>
+                <DataGridTextColumn Header="状态" Binding="{Binding Status}" Width="94" ElementStyle="{StaticResource LogValue}"/>
+                <DataGridTextColumn Header="结果或原因" Binding="{Binding Detail}" Width="1.7*" ElementStyle="{StaticResource LogValue}"/>
+                <DataGridTextColumn Header="接下来可以做什么" Binding="{Binding Guidance}" Width="1.5*" ElementStyle="{StaticResource LogValue}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <Button Grid.Row="2" Content="关闭" IsCancel="True" HorizontalAlignment="Right" Margin="0,12,0,0"/>
+    </Grid>
+</Window>
